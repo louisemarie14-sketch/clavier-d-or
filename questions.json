@@ -1,0 +1,1059 @@
+{
+  "Algorithmes": [
+    {
+      "question": "Que signifie une complexité O(1) ?",
+      "options": [
+        "Un temps constant",
+        "Un temps linéaire",
+        "Un temps quadratique"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Un temps constant."
+    },
+    {
+      "question": "Quelle structure fonctionne en FIFO ?",
+      "options": [
+        "Pile",
+        "File",
+        "Arbre"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : File."
+    },
+    {
+      "question": "Quelle structure fonctionne en LIFO ?",
+      "options": [
+        "File",
+        "Pile",
+        "Table de hachage"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Pile."
+    },
+    {
+      "question": "Quel algorithme de tri a une complexité moyenne O(n log n) ?",
+      "options": [
+        "Tri fusion",
+        "Tri à bulles",
+        "Tri par sélection"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Tri fusion."
+    },
+    {
+      "question": "Quel est le rôle d'une variable ?",
+      "options": [
+        "Stocker une valeur",
+        "Compiler le programme",
+        "Créer un réseau"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Stocker une valeur."
+    },
+    {
+      "question": "Que fait une boucle while ?",
+      "options": [
+        "Répète tant que la condition est vraie",
+        "Exécute une seule fois",
+        "Déclare une classe"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Répète tant que la condition est vraie."
+    },
+    {
+      "question": "Quel opérateur teste l'égalité en Python ?",
+      "options": [
+        "=",
+        "==",
+        ":="
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : ==."
+    },
+    {
+      "question": "Quel est le résultat de 3 ** 2 en Python ?",
+      "options": [
+        "6",
+        "9",
+        "8"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 9."
+    },
+    {
+      "question": "Quel parcours visite d'abord la racine d'un arbre ?",
+      "options": [
+        "Infixe",
+        "Préfixe",
+        "Suffixe"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Préfixe."
+    },
+    {
+      "question": "Quel algorithme explore les voisins par niveaux ?",
+      "options": [
+        "DFS",
+        "BFS",
+        "Tri rapide"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : BFS."
+    },
+    {
+      "question": "À quoi sert une fonction ?",
+      "options": [
+        "Regrouper des instructions réutilisables",
+        "Supprimer la mémoire",
+        "Remplacer le système"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Regrouper des instructions réutilisables."
+    },
+    {
+      "question": "Que renvoie len([4,5,6]) en Python ?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 3."
+    },
+    {
+      "question": "Quel type représente vrai ou faux ?",
+      "options": [
+        "str",
+        "bool",
+        "float"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : bool."
+    },
+    {
+      "question": "Quel mot-clé renvoie une valeur d'une fonction Python ?",
+      "options": [
+        "break",
+        "return",
+        "pass"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : return."
+    },
+    {
+      "question": "Quelle condition vérifie que x est différent de 0 ?",
+      "options": [
+        "x = 0",
+        "x != 0",
+        "x <> 0"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : x != 0."
+    },
+    {
+      "question": "Qu'est-ce qu'une récursion ?",
+      "options": [
+        "Une fonction qui s'appelle elle-même",
+        "Une boucle graphique",
+        "Une variable globale"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Une fonction qui s'appelle elle-même."
+    },
+    {
+      "question": "Quel tri choisit un pivot ?",
+      "options": [
+        "Tri rapide",
+        "Tri fusion",
+        "Tri insertion"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Tri rapide."
+    },
+    {
+      "question": "Quel est l'indice du premier élément d'une liste Python ?",
+      "options": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : 0."
+    },
+    {
+      "question": "Quel symbole commence un commentaire Python sur une ligne ?",
+      "options": [
+        "//",
+        "#",
+        "--"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : #."
+    },
+    {
+      "question": "À quoi sert break dans une boucle ?",
+      "options": [
+        "Passer à l'itération suivante",
+        "Quitter la boucle",
+        "Relancer le programme"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Quitter la boucle."
+    }
+  ],
+  "Métiers de l'informatique": [
+    {
+      "question": "Quel métier conçoit l'architecture d'un logiciel ?",
+      "options": [
+        "Architecte logiciel",
+        "Administrateur réseau",
+        "Testeur QA"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Architecte logiciel."
+    },
+    {
+      "question": "Qui administre les serveurs et systèmes ?",
+      "options": [
+        "UX designer",
+        "Administrateur systèmes",
+        "Product owner"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Administrateur systèmes."
+    },
+    {
+      "question": "Quel rôle définit et priorise le produit ?",
+      "options": [
+        "Product Owner",
+        "Développeur front-end",
+        "Technicien support"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Product Owner."
+    },
+    {
+      "question": "Qui teste la qualité d'une application ?",
+      "options": [
+        "QA/testeur",
+        "Data analyst",
+        "RSSI"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : QA/testeur."
+    },
+    {
+      "question": "Que signifie UX ?",
+      "options": [
+        "User Experience",
+        "Universal XML",
+        "User Execution"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : User Experience."
+    },
+    {
+      "question": "Quel spécialiste protège le système d'information ?",
+      "options": [
+        "RSSI",
+        "Graphiste",
+        "Scrum Master"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : RSSI."
+    },
+    {
+      "question": "Quel métier analyse des données pour en tirer des conclusions ?",
+      "options": [
+        "Data analyst",
+        "Développeur mobile",
+        "Technicien helpdesk"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Data analyst."
+    },
+    {
+      "question": "Qui développe l'interface visible d'un site ?",
+      "options": [
+        "Développeur front-end",
+        "Développeur back-end",
+        "Administrateur BDD"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Développeur front-end."
+    },
+    {
+      "question": "Qui travaille principalement sur la logique serveur ?",
+      "options": [
+        "Développeur back-end",
+        "UI designer",
+        "Community manager"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Développeur back-end."
+    },
+    {
+      "question": "Quel rôle facilite l'application de Scrum ?",
+      "options": [
+        "Scrum Master",
+        "RSSI",
+        "Architecte réseau"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Scrum Master."
+    },
+    {
+      "question": "Que fait un technicien support ?",
+      "options": [
+        "Aide les utilisateurs",
+        "Écrit les lois",
+        "Conçoit les processeurs"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Aide les utilisateurs."
+    },
+    {
+      "question": "Quel métier conçoit l'expérience visuelle d'une interface ?",
+      "options": [
+        "UI designer",
+        "Pentester",
+        "DevOps"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : UI designer."
+    },
+    {
+      "question": "Que fait un pentester ?",
+      "options": [
+        "Teste la sécurité avec autorisation",
+        "Répare les imprimantes",
+        "Gère la paie"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Teste la sécurité avec autorisation."
+    },
+    {
+      "question": "Que signifie DevOps ?",
+      "options": [
+        "Culture rapprochant développement et opérations",
+        "Un langage de programmation",
+        "Une base de données"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Culture rapprochant développement et opérations."
+    },
+    {
+      "question": "Quel professionnel gère les bases de données ?",
+      "options": [
+        "DBA",
+        "UX researcher",
+        "Chef de projet événementiel"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : DBA."
+    },
+    {
+      "question": "Qui coordonne délais, budget et équipe ?",
+      "options": [
+        "Chef de projet",
+        "Développeur junior",
+        "Data engineer"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Chef de projet."
+    },
+    {
+      "question": "Quel métier construit des pipelines de données ?",
+      "options": [
+        "Data engineer",
+        "UI designer",
+        "Technicien réseau"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Data engineer."
+    },
+    {
+      "question": "Qui étudie les besoins et usages des utilisateurs ?",
+      "options": [
+        "UX researcher",
+        "Administrateur Linux",
+        "QA automation"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : UX researcher."
+    },
+    {
+      "question": "Quel rôle automatise déploiement et infrastructure ?",
+      "options": [
+        "Ingénieur DevOps",
+        "Traducteur",
+        "Product designer"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Ingénieur DevOps."
+    },
+    {
+      "question": "Qui maintient les réseaux informatiques ?",
+      "options": [
+        "Administrateur réseau",
+        "Développeur iOS",
+        "Data scientist"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Administrateur réseau."
+    }
+  ],
+  "Logique": [
+    {
+      "question": "Suite : 2, 4, 8, 16, ?",
+      "options": [
+        "24",
+        "32",
+        "30"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 32."
+    },
+    {
+      "question": "Si tous les A sont B et x est A, alors x est…",
+      "options": [
+        "B",
+        "Jamais B",
+        "Inconnu"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : B."
+    },
+    {
+      "question": "Quel nombre est premier ?",
+      "options": [
+        "21",
+        "29",
+        "39"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 29."
+    },
+    {
+      "question": "Si aujourd'hui est lundi, quel jour dans 10 jours ?",
+      "options": [
+        "Mercredi",
+        "Jeudi",
+        "Vendredi"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Jeudi."
+    },
+    {
+      "question": "Combien font 15 % de 200 ?",
+      "options": [
+        "20",
+        "30",
+        "35"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 30."
+    },
+    {
+      "question": "Intrus : carré, triangle, cercle, pomme",
+      "options": [
+        "Carré",
+        "Cercle",
+        "Pomme"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : Pomme."
+    },
+    {
+      "question": "Suite : 1, 1, 2, 3, 5, ?",
+      "options": [
+        "7",
+        "8",
+        "9"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 8."
+    },
+    {
+      "question": "Un objet coûte 80€ après une remise de 20%. Prix initial ?",
+      "options": [
+        "96€",
+        "100€",
+        "104€"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 100€."
+    },
+    {
+      "question": "Si A>B et B>C, alors…",
+      "options": [
+        "A<C",
+        "A=C",
+        "A>C"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : A>C."
+    },
+    {
+      "question": "Combien de côtés ont 3 hexagones au total ?",
+      "options": [
+        "18",
+        "15",
+        "12"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : 18."
+    },
+    {
+      "question": "Quel est l'opposé logique de « tous » ?",
+      "options": [
+        "Aucun",
+        "Au moins un non",
+        "La plupart"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Au moins un non."
+    },
+    {
+      "question": "Un train parcourt 120 km en 2 h. Vitesse moyenne ?",
+      "options": [
+        "50 km/h",
+        "60 km/h",
+        "70 km/h"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 60 km/h."
+    },
+    {
+      "question": "Suite : 10, 7, 4, 1, ?",
+      "options": [
+        "-2",
+        "0",
+        "-3"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : -2."
+    },
+    {
+      "question": "Si 5 machines font 5 pièces en 5 min, 1 machine fait 1 pièce en…",
+      "options": [
+        "1 min",
+        "5 min",
+        "25 min"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 5 min."
+    },
+    {
+      "question": "Combien de mois ont au moins 28 jours ?",
+      "options": [
+        "1",
+        "2",
+        "12"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : 12."
+    },
+    {
+      "question": "Quel nombre complète 3, 6, 12, 24, ?",
+      "options": [
+        "36",
+        "48",
+        "42"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 48."
+    },
+    {
+      "question": "Un père a 40 ans et son fils 10. Dans combien d'années le père aura le double ?",
+      "options": [
+        "10",
+        "20",
+        "15"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 20 ans."
+    },
+    {
+      "question": "Si le code A=1, B=2, alors CAB vaut…",
+      "options": [
+        "312",
+        "123",
+        "321"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : 312."
+    },
+    {
+      "question": "Combien de diagonales dans un carré ?",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 2."
+    },
+    {
+      "question": "Un sac contient 3 rouges et 2 bleues. Probabilité de tirer rouge ?",
+      "options": [
+        "2/5",
+        "3/5",
+        "1/2"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 3/5."
+    }
+  ],
+  "Culture générale": [
+    {
+      "question": "Qui a écrit Les Misérables ?",
+      "options": [
+        "Victor Hugo",
+        "Émile Zola",
+        "Molière"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Victor Hugo."
+    },
+    {
+      "question": "Quel réalisateur a signé Titanic (1997) ?",
+      "options": [
+        "James Cameron",
+        "Steven Spielberg",
+        "Ridley Scott"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : James Cameron."
+    },
+    {
+      "question": "Quel groupe a sorti l'album Abbey Road ?",
+      "options": [
+        "The Rolling Stones",
+        "The Beatles",
+        "Queen"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : The Beatles."
+    },
+    {
+      "question": "Dans quel jeu trouve-t-on Hyrule ?",
+      "options": [
+        "Minecraft",
+        "The Legend of Zelda",
+        "Final Fantasy"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : The Legend of Zelda."
+    },
+    {
+      "question": "Quelle est la capitale du Canada ?",
+      "options": [
+        "Toronto",
+        "Ottawa",
+        "Montréal"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Ottawa."
+    },
+    {
+      "question": "Quel est le féminin de « acteur » ?",
+      "options": [
+        "Acteuse",
+        "Actrice",
+        "Acteure"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Actrice."
+    },
+    {
+      "question": "Qui a peint La Joconde ?",
+      "options": [
+        "Michel-Ange",
+        "Léonard de Vinci",
+        "Raphaël"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Léonard de Vinci."
+    },
+    {
+      "question": "Quel film met en scène Dark Vador ?",
+      "options": [
+        "Star Wars",
+        "Matrix",
+        "Alien"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Star Wars."
+    },
+    {
+      "question": "Quel instrument possède généralement 88 touches ?",
+      "options": [
+        "Piano",
+        "Guitare",
+        "Violon"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Piano."
+    },
+    {
+      "question": "Quel studio a créé Mario ?",
+      "options": [
+        "Sega",
+        "Nintendo",
+        "Atari"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Nintendo."
+    },
+    {
+      "question": "Quel océan borde la côte ouest de la France ?",
+      "options": [
+        "Atlantique",
+        "Indien",
+        "Pacifique"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Atlantique."
+    },
+    {
+      "question": "Quel est le pluriel de « cheval » ?",
+      "options": [
+        "Chevals",
+        "Chevaux",
+        "Chevals et chevaux"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Chevaux."
+    },
+    {
+      "question": "Qui a composé Les Quatre Saisons ?",
+      "options": [
+        "Mozart",
+        "Vivaldi",
+        "Beethoven"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Vivaldi."
+    },
+    {
+      "question": "Dans quel film apparaît le personnage Shrek ?",
+      "options": [
+        "Shrek",
+        "Toy Story",
+        "Cars"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Shrek."
+    },
+    {
+      "question": "Quelle langue parle-t-on principalement au Brésil ?",
+      "options": [
+        "Espagnol",
+        "Portugais",
+        "Français"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Portugais."
+    },
+    {
+      "question": "Quel héros est associé à Gotham City ?",
+      "options": [
+        "Superman",
+        "Batman",
+        "Spider-Man"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Batman."
+    },
+    {
+      "question": "Combien de joueurs dans une équipe de football sur le terrain ?",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : 11."
+    },
+    {
+      "question": "Quel écrivain a créé Arsène Lupin ?",
+      "options": [
+        "Maurice Leblanc",
+        "Jules Verne",
+        "Albert Camus"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Maurice Leblanc."
+    },
+    {
+      "question": "Quel jeu consiste à aligner quatre pions ?",
+      "options": [
+        "Puissance 4",
+        "Domino",
+        "Échecs"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Puissance 4."
+    },
+    {
+      "question": "Quelle est la monnaie du Japon ?",
+      "options": [
+        "Won",
+        "Yuan",
+        "Yen"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : Yen."
+    }
+  ],
+  "Anglais": [
+    {
+      "question": "What is the opposite of 'hot'?",
+      "options": [
+        "Cold",
+        "Warm",
+        "High"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Cold."
+    },
+    {
+      "question": "Choose the correct plural of 'child'.",
+      "options": [
+        "Childs",
+        "Children",
+        "Childes"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Children."
+    },
+    {
+      "question": "How do you say 'ordinateur' in English?",
+      "options": [
+        "Keyboard",
+        "Computer",
+        "Screen"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Computer."
+    },
+    {
+      "question": "What is the past of 'go'?",
+      "options": [
+        "Goed",
+        "Gone",
+        "Went"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : Went."
+    },
+    {
+      "question": "Choose the correct sentence.",
+      "options": [
+        "She are happy.",
+        "She is happy.",
+        "She be happy."
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : She is happy.."
+    },
+    {
+      "question": "What does 'library' mean?",
+      "options": [
+        "Librairie",
+        "Bibliothèque",
+        "Laboratoire"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Bibliothèque."
+    },
+    {
+      "question": "What is the opposite of 'early'?",
+      "options": [
+        "Late",
+        "Fast",
+        "Soon"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Late."
+    },
+    {
+      "question": "Complete: I ___ a student.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : am."
+    },
+    {
+      "question": "What is the plural of 'mouse'?",
+      "options": [
+        "Mouses",
+        "Mice",
+        "Mices"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Mice."
+    },
+    {
+      "question": "What does 'to improve' mean?",
+      "options": [
+        "Améliorer",
+        "Oublier",
+        "Imprimer"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Améliorer."
+    },
+    {
+      "question": "Choose the correct article: ___ apple.",
+      "options": [
+        "A",
+        "An",
+        "The a"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : An."
+    },
+    {
+      "question": "What is 'yesterday' in French?",
+      "options": [
+        "Demain",
+        "Aujourd'hui",
+        "Hier"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : Hier."
+    },
+    {
+      "question": "Complete: They ___ playing.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : are."
+    },
+    {
+      "question": "What does 'careful' mean?",
+      "options": [
+        "Prudent",
+        "Rapide",
+        "Fatigué"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Prudent."
+    },
+    {
+      "question": "What is the past of 'write'?",
+      "options": [
+        "Writed",
+        "Wrote",
+        "Writtened"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Wrote."
+    },
+    {
+      "question": "Which word is a verb?",
+      "options": [
+        "Beautiful",
+        "Quickly",
+        "Run"
+      ],
+      "correct": 2,
+      "explanation": "Réponse correcte : Run."
+    },
+    {
+      "question": "What does 'password' mean?",
+      "options": [
+        "Nom d'utilisateur",
+        "Mot de passe",
+        "Adresse"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : Mot de passe."
+    },
+    {
+      "question": "Complete: There ___ two books.",
+      "options": [
+        "is",
+        "are",
+        "be"
+      ],
+      "correct": 1,
+      "explanation": "Réponse correcte : are."
+    },
+    {
+      "question": "What is the opposite of 'cheap'?",
+      "options": [
+        "Expensive",
+        "Easy",
+        "Small"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Expensive."
+    },
+    {
+      "question": "How do you say 'réussir un examen'?",
+      "options": [
+        "Pass an exam",
+        "Win an exam",
+        "Make an exam"
+      ],
+      "correct": 0,
+      "explanation": "Réponse correcte : Pass an exam."
+    }
+  ],
+  "_bosses": {
+    "Algorithmes": {
+      "question": "Quel est l'ordre de grandeur du tri fusion dans le pire cas ?",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "correct": 0
+    },
+    "Métiers de l'informatique": {
+      "question": "Quel rôle porte la responsabilité de la vision et de la priorisation du produit en Scrum ?",
+      "options": [
+        "Product Owner",
+        "Scrum Master",
+        "Développeur"
+      ],
+      "correct": 0
+    },
+    "Logique": {
+      "question": "Si une proposition P est vraie et P implique Q, que peut-on conclure ?",
+      "options": [
+        "Q est vraie",
+        "Q est fausse",
+        "Aucune conclusion"
+      ],
+      "correct": 0
+    },
+    "Culture générale": {
+      "question": "Quel auteur français a écrit « Vingt mille lieues sous les mers » ?",
+      "options": [
+        "Jules Verne",
+        "Victor Hugo",
+        "Molière"
+      ],
+      "correct": 0
+    },
+    "Anglais": {
+      "question": "Choose the correct form: If I ___ more time, I would learn Python.",
+      "options": [
+        "have",
+        "had",
+        "will have"
+      ],
+      "correct": 1
+    }
+  }
+}

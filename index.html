@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F1EA">
+  <meta name="description" content="Clavier d'Or — Cinq disciplines, cent questions, et votre curiosité pour seule arme. Projet CESI.">
+  <title>Clavier d’Or — Faites parler votre tête.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4F1EA; --ink: #141413; --red: #D94735;
+      --soft-red: #F6E2DC; --muted: #6C6962; --rule: #C5C0B5;
+      --display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'IBM Plex Mono', Consolas, monospace;
+      --body: 'DM Sans', Helvetica, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    body::before { content:""; position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.13;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid var(--red);outline-offset:4px; }
+    a { color:inherit; }
+    ::selection { background:var(--red); color:white; }
+    .skip { position:absolute;top:-100px;left:15px;z-index:200;background:var(--ink);color:white;padding:12px; }
+    .skip:focus { top:15px; }
+    .frame { width:min(1440px,100%);margin:0 auto;padding:0 clamp(22px,4.35vw,72px); }
+    .topbar { display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:84px;border-bottom:1px solid var(--ink);gap:20px; }
+    .brand { display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:0;text-align:left;font:700 19px/1 var(--display);letter-spacing:-.07em;white-space:nowrap; }
+    .brand-mark { width:21px;height:21px;border:3px solid var(--red);transform:rotate(-13deg);position:relative;display:inline-block; }
+    .brand-mark::after { content:"";position:absolute;inset:4px;background:var(--red); }
+    .nav { display:flex;align-items:center;gap:clamp(12px,2.4vw,36px); }
+    .nav button { padding:8px 0;border:0;background:none;color:var(--muted);font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transition:color .2s; }
+    .nav button[aria-current="page"], .nav button:hover { color:var(--red); }
+    .now { justify-self:end;display:flex;align-items:center;gap:9px;font:500 11px var(--mono);color:var(--muted);white-space:nowrap; }
+    .live-dot { height:6px;width:6px;background:var(--red);border-radius:50%; }
+    .hero { display:grid;grid-template-columns:minmax(0,1.35fr) minmax(245px,.65fr);position:relative;min-height:610px;padding-top:74px;padding-bottom:58px;gap:15px; }
+    .micro { font:600 10px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase; }
+    .micro.muted { color:var(--muted); }
+    .hero .kicker { display:flex;align-items:center;gap:13px;margin:0 0 26px; }
+    .kicker::before { content:"";height:2px;width:33px;background:var(--red); }
+    .hero-title { position:relative;font:700 clamp(80px,11.8vw,182px)/.77 var(--display);letter-spacing:-.115em;text-transform:uppercase;margin:0;white-space:nowrap; }
+    .hero-title .second { padding-left:clamp(18px,4.4vw,68px); }
+    .hero-title .serif { font:italic 400 .80em/.8 var(--serif);letter-spacing:-.09em;color:var(--red);text-transform:none; }
+    .hero .intro { max-width:475px;margin:45px 0 34px 5px;font:400 clamp(18px,2vw,24px)/1.44 var(--body);letter-spacing:-.025em; }
+    .hero-cta { display:inline-flex;align-items:center;justify-content:space-between;gap:43px;min-width:249px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:19px 22px;font:600 12px var(--mono);letter-spacing:.035em;text-align:left;transition:background .18s, transform .18s; }
+    .hero-cta:hover { background:var(--red);border-color:var(--red);transform:translateY(-3px); }
+    .hero-cta b { font-size:23px;font-weight:400;line-height:0; }
+    .resume { display:block;margin-top:20px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--ink);font:500 11px var(--mono);text-align:left; }
+    .hero-side { display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;position:relative;padding:16px 0 12px; }
+    .issue { font:500 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;text-align:right;line-height:1.75;color:var(--muted); }
+    .hero-object { width:clamp(175px,20vw,302px);aspect-ratio:1;transform:rotate(12deg);position:relative; }
+    .hero-object::before { content:"";position:absolute;inset:11%;border:2px solid var(--ink);background:var(--red);box-shadow:15px 15px 0 var(--ink); }
+    .hero-object::after { content:"↵";position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-12deg);font:400 clamp(90px,11vw,150px)/1 var(--serif);color:var(--paper); }
+    .side-note { align-self:flex-start;border-top:1px solid var(--ink);padding-top:12px;max-width:180px;line-height:1.5; }
+    .ticker { overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;background:var(--red);color:var(--paper); }
+    .ticker-inner { display:flex;width:max-content;white-space:nowrap;animation:tick 32s linear infinite; }
+    .ticker-track { display:flex;gap:45px;align-items:center;padding-right:45px; }
+    .ticker-track span { font:600 13px var(--mono);letter-spacing:.095em;text-transform:uppercase; }
+    .ticker-track i { font:italic 30px/.5 var(--serif); }
+    @keyframes tick { to { transform:translateX(-50%); } }
+    .section-label { display:flex;align-items:baseline;gap:15px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase; }
+    .section-label em { color:var(--red);font-style:normal; }
+    .manifesto { padding:128px 0 145px;display:grid;grid-template-columns:1fr 2.15fr;gap:7%; }
+    .manifesto blockquote { margin:0;font:500 clamp(40px,5.6vw,80px)/1.03 var(--display);letter-spacing:-.075em;max-width:950px; }
+    .manifesto blockquote em { color:var(--red);font:italic 400 1.07em var(--serif);letter-spacing:-.035em; }
+    .manifesto p { max-width:530px;font-size:16px;line-height:1.8;margin:30px 0 0; }
+    .chapter-title { display:flex;justify-content:space-between;gap:30px;align-items:end;padding-bottom:20px;border-bottom:1px solid var(--ink); }
+    .chapter-title h2 { font:700 clamp(46px,6.1vw,89px)/.95 var(--display);letter-spacing:-.085em;margin:23px 0 0; }
+    .chapter-title h2 i { font:italic 400 1em var(--serif);color:var(--red);letter-spacing:-.04em; }
+    .chapter-title p { font:11px/1.6 var(--mono);max-width:205px;color:var(--muted);margin:0; }
+    .departments { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:4.7%;padding:42px 0 110px; }
+    .departments-list { border-top:0; }
+    .department { width:100%;display:grid;grid-template-columns:45px minmax(0,1fr) 25px;align-items:center;gap:10px;padding:25px 0;border:0;border-bottom:1px solid var(--rule);background:transparent;text-align:left;color:var(--ink);transition:padding .24s,color .24s; }
+    .department:hover,.department.selected { padding-left:13px;color:var(--red); }
+    .department .num { font:500 11px var(--mono);color:var(--muted); }
+    .department .name { font:600 clamp(21px,2.6vw,39px)/1.1 var(--display);letter-spacing:-.055em; }
+    .department .arrow {font:400 23px var(--serif);justify-self:end;}
+    .preview-area { display:flex;flex-direction:column;justify-content:center;position:relative;min-height:352px;padding:32px;background:var(--ink);color:var(--paper); }
+    .preview-area::before {content:"";position:absolute;right:24px;top:-19px;width:70px;height:18px;background:var(--red);transform:rotate(-10deg);}
+    .preview-area h3 { font:500 clamp(26px,3vw,40px)/1.1 var(--display);letter-spacing:-.06em;margin:35px 0 25px; }
+    .preview-area .micro { color:#AAA69D; }
+    .preview-area .sample-response { color:#DCD8CF;line-height:1.7;font-size:13px; }
+    .preview-foot { display:flex;align-items:center;justify-content:space-between;border-top:1px solid #5A5751;padding-top:20px;margin-top:auto; }
+    .preview-foot span { font:10px var(--mono);color:#B1ADA4; }
+    .preview-foot b { font:400 35px var(--serif);color:var(--red); }
+    .interactive { display:grid;grid-template-columns:.75fr 1.25fr;gap:10%;padding:110px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink); }
+    .interactive h2 {font:700 clamp(55px,6.4vw,90px)/.92 var(--display);letter-spacing:-.09em;margin:32px 0 22px;}
+    .interactive h2 i {font:italic 400 1em var(--serif);color:var(--red);}
+    .interactive p {font-size:15px;line-height:1.7;color:var(--muted);max-width:360px;}
+    .try-panel { border-top:2px solid var(--ink);padding-top:24px; }
+    .try-panel .mini-top { display:flex;justify-content:space-between;gap:20px; }
+    .try-panel h3 {font:500 clamp(24px,3.8vw,43px)/1.15 var(--display);letter-spacing:-.06em;max-width:650px;min-height:95px;margin:35px 0 23px;}
+    .try-panel .options button { min-height:59px; }
+    .mini-result {min-height:65px;font:12px/1.7 var(--mono);padding-top:15px;}
+    .mini-result.ok {color:#315c3a}.mini-result.no {color:var(--red)}
+    .options { display:grid;gap:0; }
+    .options button { width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:21px 8px;display:grid;grid-template-columns:55px 1fr 20px;align-items:center;gap:10px;text-align:left;color:var(--ink);transition:background .15s,padding .15s; }
+    .options button:first-child { border-top:1px solid var(--rule); }
+    .options button:hover:not(:disabled), .options button:focus-visible { background:#EAE5DC;padding-left:17px; }
+    .options button .key { font:500 11px var(--mono);border:1px solid var(--ink);width:29px;height:29px;display:grid;place-items:center; }
+    .options button .response-text {font:500 clamp(15px,1.55vw,19px)/1.35 var(--body);letter-spacing:-.02em;}
+    .options button .response-arrow {font-size:24px;opacity:0;transition:opacity .15s;}
+    .options button:hover:not(:disabled) .response-arrow {opacity:1;}
+    .options button.correct {background:#DCE8DC;}.options button.incorrect {background:#F1DAD5;}
+    .options button:disabled {cursor:default;}
+    .notes {display:flex;gap:19px;align-items:center;font:500 10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+    .notes .keycap {border:1px solid var(--rule);padding:8px 10px;display:inline-block;color:var(--ink);}
+    .final-push { padding:140px 0 70px;position:relative; }
+    .final-push .tag {display:block;margin-bottom:32px;}
+    .final-push h2 {font:700 clamp(68px,11vw,165px)/.78 var(--display);letter-spacing:-.115em;text-transform:uppercase;margin:0 0 50px;}
+    .final-push h2 em {font:italic 400 .9em var(--serif);color:var(--red);text-transform:none;letter-spacing:-.055em;}
+    .final-push .hero-cta {margin-left:clamp(0px,20vw,300px)}
+    .site-foot {display:flex;justify-content:space-between;align-items:start;gap:30px;padding:24px 0 42px;border-top:1px solid var(--ink);font:500 11px/1.6 var(--mono);color:var(--muted);}
+    .site-foot b {color:var(--ink)}
+    /* APPLICATION */
+    .app-view { min-height:950px;padding:56px 0 95px; }
+    .app-head { display:flex;justify-content:space-between;align-items:start;gap:25px;margin-bottom:48px; }
+    .back { border:0;background:transparent;padding:0 0 7px;border-bottom:1px solid var(--ink);font:500 11px var(--mono);text-transform:uppercase; }
+    .back:hover {color:var(--red);border-color:var(--red);}
+    .stage-num {color:var(--muted);text-transform:uppercase;font:500 11px var(--mono);}
+    .app-title { font:700 clamp(57px,9vw,118px)/.86 var(--display);letter-spacing:-.105em;margin:22px 0 24px; }
+    .app-title em {font:italic 400 1em var(--serif);color:var(--red);letter-spacing:-.055em;}
+    .app-intro {max-width:580px;font-size:17px;line-height:1.7;color:var(--muted);}
+    .name-form {display:flex;max-width:740px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:48px 0 35px;}
+    .name-form input {width:100%;min-width:0;background:transparent;border:0;padding:24px 10px 24px 0;color:var(--ink);font:500 clamp(22px,3vw,35px) var(--display);outline:0;}
+    .name-form input::placeholder {color:#99958C;}
+    .name-form button {border:0;background:transparent;color:var(--red);font:400 37px var(--serif);padding:0 8px 0 25px;}
+    .name-form button:hover {transform:translateX(4px);}
+    .chapter-bar {display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:start;}
+    .chapter-bar .category {font:600 clamp(17px,2vw,24px)/1.2 var(--display);letter-spacing:-.05em;}
+    .chapter-bar .score {font:600 13px var(--mono);white-space:nowrap;}
+    .progress {height:3px;background:#D5D0C6;margin:26px 0 48px;position:relative;}
+    .progress > i {height:100%;background:var(--red);position:absolute;left:0;top:0;transition:width .25s;}
+    .question-grid {display:grid;grid-template-columns:100px 1fr;gap:30px;}
+    .question-index {font:400 67px/.9 var(--serif);color:var(--red);}
+    .quiz-body {max-width:795px;}
+    .quiz-body h1 {font:600 clamp(33px,4.4vw,64px)/1.12 var(--display);letter-spacing:-.065em;margin:17px 0 46px; }
+    .quiz-body h1 .ital {font:italic 400 1em var(--serif);}
+    .quiz-answer-note {border-left:3px solid var(--red);padding:10px 0 10px 23px;margin:34px 0;color:var(--ink);}
+    .quiz-answer-note strong {font:600 15px var(--body)}
+    .quiz-answer-note p {max-width:620px;color:var(--muted);font:14px/1.7 var(--body);margin:8px 0 0;}
+    .quiz-foot {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:33px;flex-wrap:wrap;}
+    .small-link {border:0;background:transparent;border-bottom:1px solid var(--ink);padding:7px 0;font:500 11px var(--mono);color:var(--ink);}
+    .small-link:hover{border-color:var(--red);color:var(--red)}
+    .action {background:var(--ink);color:var(--paper);padding:17px 24px;border:1px solid var(--ink);font:500 12px var(--mono);display:inline-flex;gap:30px;justify-content:space-between;align-items:center;min-width:190px;}
+    .action:hover {background:var(--red);border-color:var(--red);}
+    .action.outline {background:transparent;color:var(--ink)}
+    .action.outline:hover {background:var(--ink);color:var(--paper)}
+    .finished-stats {display:flex;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);gap:0;margin:54px 0;}
+    .finished-stats > div {flex:1;padding:26px 22px;border-right:1px solid var(--rule)}
+    .finished-stats > div:first-child {padding-left:0}
+    .finished-stats > div:last-child {border-right:0}
+    .finished-stats strong {display:block;font:400 clamp(37px,5vw,63px)/1 var(--serif);}
+    .finished-stats span {display:block;font:10px var(--mono);margin-top:13px;color:var(--muted);text-transform:uppercase;}
+    .ranking {width:100%;border-collapse:collapse;margin:46px 0 25px;}
+    .ranking th {font:500 10px var(--mono);text-align:left;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:15px 8px;border-bottom:1px solid var(--ink)}
+    .ranking td {font:500 15px var(--body);padding:24px 8px;border-bottom:1px solid var(--rule);}
+    .ranking td:first-child {font:italic 29px var(--serif);color:var(--red);}
+    .empty {padding:70px 0;color:var(--muted);font:14px var(--mono);border-bottom:1px solid var(--rule)}
+    .boss-marker {display:inline-flex;gap:15px;align-items:center;color:var(--red);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;}
+    .boss-marker::before {content:"✳";font-size:34px;color:var(--red)}
+    .fade-in { animation:entry .48s both cubic-bezier(.15,.55,.3,1); }
+    @keyframes entry { from {opacity:0;transform:translateY(17px)} to {opacity:1;transform:translateY(0)} }
+    .reveal { opacity:0;transform:translateY(26px);transition:opacity .68s ease, transform .68s ease; }
+    .reveal.visible {opacity:1;transform:none}
+    .custom-cursor {pointer-events:none;position:fixed;z-index:1000;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--red);top:0;left:0;transform:translate(-50%,-50%);opacity:0;transition:width .18s,height .18s,background .18s,opacity .18s;mix-blend-mode:multiply;}
+    .custom-cursor.hovering {width:43px;height:43px;background:#D9473520;}
+    @media (pointer:coarse),(prefers-reduced-motion:reduce) { .custom-cursor {display:none} }
+    @media (prefers-reduced-motion:reduce) { html {scroll-behavior:auto} .ticker-inner{animation:none}.reveal{opacity:1;transform:none;transition:none}.fade-in{animation:none}*{transition-duration:0s!important} }
+    @media (max-width:850px) {
+      .topbar {grid-template-columns:auto 1fr;min-height:72px} .nav{justify-self:end}.now{display:none}
+      .hero{grid-template-columns:1fr;min-height:auto;padding-top:90px;padding-bottom:74px}.hero-side{position:absolute;top:16px;right:0;height:100%;pointer-events:none}.hero-object{width:125px;align-self:end;margin-top:180px;opacity:.86}.side-note{display:none}
+      .manifesto{grid-template-columns:1fr;gap:35px;padding:100px 0}.departments{grid-template-columns:1fr;gap:45px}.preview-area{min-height:280px}.interactive{grid-template-columns:1fr;gap:45px}.question-grid{grid-template-columns:65px 1fr;gap:15px}
+    }
+    @media (max-width:570px) {
+      .topbar{grid-template-columns:1fr;gap:13px;padding:17px 0 16px}.nav{justify-self:start;gap:22px}.nav button{font-size:10px}
+      .hero{padding-top:68px}.hero-title{font-size:clamp(70px,19vw,108px)}.hero-title .second{padding-left:7px}.hero .intro{margin-top:36px;font-size:17px;max-width:300px}.hero-side{display:none}.hero-object{display:none}
+      .chapter-title{display:block}.chapter-title p{margin-top:15px}.manifesto{padding:80px 0}.departments{padding-bottom:75px}.department{grid-template-columns:31px minmax(0,1fr) 18px}.department .name{font-size:24px}
+      .interactive{padding:75px 0}.final-push{padding:90px 0 70px}.final-push .hero-cta{margin-left:0}.final-push h2{font-size:clamp(64px,18vw,100px)}
+      .site-foot{display:block}.site-foot span{display:block;margin:10px 0}.app-view{padding-top:44px}.chapter-bar{grid-template-columns:1fr auto}.chapter-bar .micro{grid-column:1/-1}.question-grid{grid-template-columns:1fr}.question-index{font-size:45px}.quiz-body h1{margin-top:7px}.finished-stats>div{padding:18px 10px}.finished-stats strong{font-size:35px}.finished-stats span{font-size:9px}.ranking td{font-size:13px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Aller au contenu</a>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="frame">
+    <header class="topbar" id="top">
+      <button class="brand" data-nav="home" aria-label="Clavier d'Or, accueil"><span class="brand-mark" aria-hidden="true"></span>CLAVIER D’OR.</button>
+      <nav class="nav" aria-label="Navigation principale">
+        <button data-nav="home" aria-current="page">Accueil</button>
+        <button data-nav="play">Le jeu</button>
+        <button data-nav="ranking">Résultats</button>
+      </nav>
+      <div class="now"><span class="live-dot" aria-hidden="true"></span><span id="paris-time">Paris · --:--</span></div>
+    </header>
+  </div>
+  <main id="content" aria-live="polite"></main>
+  <div class="frame"><footer class="site-foot"><span><b>CLAVIER D’OR.</b> / PROJET CESI</span><span>100 questions. 5 disciplines. Zéro raccourci.</span><span>CONÇU POUR ÊTRE JOUÉ, PAS JUSTE REGARDÉ.</span></footer></div>
+  <script type="application/json" id="quiz-data">{"Algorithmes":[{"question":"Que signifie une complexité O(1) ?","options":["Un temps constant","Un temps linéaire","Un temps quadratique"],"correct":0,"explanation":"Réponse correcte : Un temps constant."},{"question":"Quelle structure fonctionne en FIFO ?","options":["Pile","File","Arbre"],"correct":1,"explanation":"Réponse correcte : File."},{"question":"Quelle structure fonctionne en LIFO ?","options":["File","Pile","Table de hachage"],"correct":1,"explanation":"Réponse correcte : Pile."},{"question":"Quel algorithme de tri a une complexité moyenne O(n log n) ?","options":["Tri fusion","Tri à bulles","Tri par sélection"],"correct":0,"explanation":"Réponse correcte : Tri fusion."},{"question":"Quel est le rôle d'une variable ?","options":["Stocker une valeur","Compiler le programme","Créer un réseau"],"correct":0,"explanation":"Réponse correcte : Stocker une valeur."},{"question":"Que fait une boucle while ?","options":["Répète tant que la condition est vraie","Exécute une seule fois","Déclare une classe"],"correct":0,"explanation":"Réponse correcte : Répète tant que la condition est vraie."},{"question":"Quel opérateur teste l'égalité en Python ?","options":["=","==",":="],"correct":1,"explanation":"Réponse correcte : ==."},{"question":"Quel est le résultat de 3 ** 2 en Python ?","options":["6","9","8"],"correct":1,"explanation":"Réponse correcte : 9."},{"question":"Quel parcours visite d'abord la racine d'un arbre ?","options":["Infixe","Préfixe","Suffixe"],"correct":1,"explanation":"Réponse correcte : Préfixe."},{"question":"Quel algorithme explore les voisins par niveaux ?","options":["DFS","BFS","Tri rapide"],"correct":1,"explanation":"Réponse correcte : BFS."},{"question":"À quoi sert une fonction ?","options":["Regrouper des instructions réutilisables","Supprimer la mémoire","Remplacer le système"],"correct":0,"explanation":"Réponse correcte : Regrouper des instructions réutilisables."},{"question":"Que renvoie len([4,5,6]) en Python ?","options":["2","3","4"],"correct":1,"explanation":"Réponse correcte : 3."},{"question":"Quel type représente vrai ou faux ?","options":["str","bool","float"],"correct":1,"explanation":"Réponse correcte : bool."},{"question":"Quel mot-clé renvoie une valeur d'une fonction Python ?","options":["break","return","pass"],"correct":1,"explanation":"Réponse correcte : return."},{"question":"Quelle condition vérifie que x est différent de 0 ?","options":["x = 0","x != 0","x <> 0"],"correct":1,"explanation":"Réponse correcte : x != 0."},{"question":"Qu'est-ce qu'une récursion ?","options":["Une fonction qui s'appelle elle-même","Une boucle graphique","Une variable globale"],"correct":0,"explanation":"Réponse correcte : Une fonction qui s'appelle elle-même."},{"question":"Quel tri choisit un pivot ?","options":["Tri rapide","Tri fusion","Tri insertion"],"correct":0,"explanation":"Réponse correcte : Tri rapide."},{"question":"Quel est l'indice du premier élément d'une liste Python ?","options":["0","1","-1"],"correct":0,"explanation":"Réponse correcte : 0."},{"question":"Quel symbole commence un commentaire Python sur une ligne ?","options":["//","#","--"],"correct":1,"explanation":"Réponse correcte : #."},{"question":"À quoi sert break dans une boucle ?","options":["Passer à l'itération suivante","Quitter la boucle","Relancer le programme"],"correct":1,"explanation":"Réponse correcte : Quitter la boucle."}],"Métiers de l'informatique":[{"question":"Quel métier conçoit l'architecture d'un logiciel ?","options":["Architecte logiciel","Administrateur réseau","Testeur QA"],"correct":0,"explanation":"Réponse correcte : Architecte logiciel."},{"question":"Qui administre les serveurs et systèmes ?","options":["UX designer","Administrateur systèmes","Product owner"],"correct":1,"explanation":"Réponse correcte : Administrateur systèmes."},{"question":"Quel rôle définit et priorise le produit ?","options":["Product Owner","Développeur front-end","Technicien support"],"correct":0,"explanation":"Réponse correcte : Product Owner."},{"question":"Qui teste la qualité d'une application ?","options":["QA/testeur","Data analyst","RSSI"],"correct":0,"explanation":"Réponse correcte : QA/testeur."},{"question":"Que signifie UX ?","options":["User Experience","Universal XML","User Execution"],"correct":0,"explanation":"Réponse correcte : User Experience."},{"question":"Quel spécialiste protège le système d'information ?","options":["RSSI","Graphiste","Scrum Master"],"correct":0,"explanation":"Réponse correcte : RSSI."},{"question":"Quel métier analyse des données pour en tirer des conclusions ?","options":["Data analyst","Développeur mobile","Technicien helpdesk"],"correct":0,"explanation":"Réponse correcte : Data analyst."},{"question":"Qui développe l'interface visible d'un site ?","options":["Développeur front-end","Développeur back-end","Administrateur BDD"],"correct":0,"explanation":"Réponse correcte : Développeur front-end."},{"question":"Qui travaille principalement sur la logique serveur ?","options":["Développeur back-end","UI designer","Community manager"],"correct":0,"explanation":"Réponse correcte : Développeur back-end."},{"question":"Quel rôle facilite l'application de Scrum ?","options":["Scrum Master","RSSI","Architecte réseau"],"correct":0,"explanation":"Réponse correcte : Scrum Master."},{"question":"Que fait un technicien support ?","options":["Aide les utilisateurs","Écrit les lois","Conçoit les processeurs"],"correct":0,"explanation":"Réponse correcte : Aide les utilisateurs."},{"question":"Quel métier conçoit l'expérience visuelle d'une interface ?","options":["UI designer","Pentester","DevOps"],"correct":0,"explanation":"Réponse correcte : UI designer."},{"question":"Que fait un pentester ?","options":["Teste la sécurité avec autorisation","Répare les imprimantes","Gère la paie"],"correct":0,"explanation":"Réponse correcte : Teste la sécurité avec autorisation."},{"question":"Que signifie DevOps ?","options":["Culture rapprochant développement et opérations","Un langage de programmation","Une base de données"],"correct":0,"explanation":"Réponse correcte : Culture rapprochant développement et opérations."},{"question":"Quel professionnel gère les bases de données ?","options":["DBA","UX researcher","Chef de projet événementiel"],"correct":0,"explanation":"Réponse correcte : DBA."},{"question":"Qui coordonne délais, budget et équipe ?","options":["Chef de projet","Développeur junior","Data engineer"],"correct":0,"explanation":"Réponse correcte : Chef de projet."},{"question":"Quel métier construit des pipelines de données ?","options":["Data engineer","UI designer","Technicien réseau"],"correct":0,"explanation":"Réponse correcte : Data engineer."},{"question":"Qui étudie les besoins et usages des utilisateurs ?","options":["UX researcher","Administrateur Linux","QA automation"],"correct":0,"explanation":"Réponse correcte : UX researcher."},{"question":"Quel rôle automatise déploiement et infrastructure ?","options":["Ingénieur DevOps","Traducteur","Product designer"],"correct":0,"explanation":"Réponse correcte : Ingénieur DevOps."},{"question":"Qui maintient les réseaux informatiques ?","options":["Administrateur réseau","Développeur iOS","Data scientist"],"correct":0,"explanation":"Réponse correcte : Administrateur réseau."}],"Logique":[{"question":"Suite : 2, 4, 8, 16, ?","options":["24","32","30"],"correct":1,"explanation":"Réponse correcte : 32."},{"question":"Si tous les A sont B et x est A, alors x est…","options":["B","Jamais B","Inconnu"],"correct":0,"explanation":"Réponse correcte : B."},{"question":"Quel nombre est premier ?","options":["21","29","39"],"correct":1,"explanation":"Réponse correcte : 29."},{"question":"Si aujourd'hui est lundi, quel jour dans 10 jours ?","options":["Mercredi","Jeudi","Vendredi"],"correct":1,"explanation":"Réponse correcte : Jeudi."},{"question":"Combien font 15 % de 200 ?","options":["20","30","35"],"correct":1,"explanation":"Réponse correcte : 30."},{"question":"Intrus : carré, triangle, cercle, pomme","options":["Carré","Cercle","Pomme"],"correct":2,"explanation":"Réponse correcte : Pomme."},{"question":"Suite : 1, 1, 2, 3, 5, ?","options":["7","8","9"],"correct":1,"explanation":"Réponse correcte : 8."},{"question":"Un objet coûte 80€ après une remise de 20%. Prix initial ?","options":["96€","100€","104€"],"correct":1,"explanation":"Réponse correcte : 100€."},{"question":"Si A>B et B>C, alors…","options":["A<C","A=C","A>C"],"correct":2,"explanation":"Réponse correcte : A>C."},{"question":"Combien de côtés ont 3 hexagones au total ?","options":["18","15","12"],"correct":0,"explanation":"Réponse correcte : 18."},{"question":"Quel est l'opposé logique de « tous » ?","options":["Aucun","Au moins un non","La plupart"],"correct":1,"explanation":"Réponse correcte : Au moins un non."},{"question":"Un train parcourt 120 km en 2 h. Vitesse moyenne ?","options":["50 km/h","60 km/h","70 km/h"],"correct":1,"explanation":"Réponse correcte : 60 km/h."},{"question":"Suite : 10, 7, 4, 1, ?","options":["-2","0","-3"],"correct":0,"explanation":"Réponse correcte : -2."},{"question":"Si 5 machines font 5 pièces en 5 min, 1 machine fait 1 pièce en…","options":["1 min","5 min","25 min"],"correct":1,"explanation":"Réponse correcte : 5 min."},{"question":"Combien de mois ont au moins 28 jours ?","options":["1","2","12"],"correct":2,"explanation":"Réponse correcte : 12."},{"question":"Quel nombre complète 3, 6, 12, 24, ?","options":["36","48","42"],"correct":1,"explanation":"Réponse correcte : 48."},{"question":"Un père a 40 ans et son fils 10. Dans combien d'années le père aura le double ?","options":["10","20","15"],"correct":1,"explanation":"Réponse correcte : 20 ans."},{"question":"Si le code A=1, B=2, alors CAB vaut…","options":["312","123","321"],"correct":0,"explanation":"Réponse correcte : 312."},{"question":"Combien de diagonales dans un carré ?","options":["1","2","4"],"correct":1,"explanation":"Réponse correcte : 2."},{"question":"Un sac contient 3 rouges et 2 bleues. Probabilité de tirer rouge ?","options":["2/5","3/5","1/2"],"correct":1,"explanation":"Réponse correcte : 3/5."}],"Culture générale":[{"question":"Qui a écrit Les Misérables ?","options":["Victor Hugo","Émile Zola","Molière"],"correct":0,"explanation":"Réponse correcte : Victor Hugo."},{"question":"Quel réalisateur a signé Titanic (1997) ?","options":["James Cameron","Steven Spielberg","Ridley Scott"],"correct":0,"explanation":"Réponse correcte : James Cameron."},{"question":"Quel groupe a sorti l'album Abbey Road ?","options":["The Rolling Stones","The Beatles","Queen"],"correct":1,"explanation":"Réponse correcte : The Beatles."},{"question":"Dans quel jeu trouve-t-on Hyrule ?","options":["Minecraft","The Legend of Zelda","Final Fantasy"],"correct":1,"explanation":"Réponse correcte : The Legend of Zelda."},{"question":"Quelle est la capitale du Canada ?","options":["Toronto","Ottawa","Montréal"],"correct":1,"explanation":"Réponse correcte : Ottawa."},{"question":"Quel est le féminin de « acteur » ?","options":["Acteuse","Actrice","Acteure"],"correct":1,"explanation":"Réponse correcte : Actrice."},{"question":"Qui a peint La Joconde ?","options":["Michel-Ange","Léonard de Vinci","Raphaël"],"correct":1,"explanation":"Réponse correcte : Léonard de Vinci."},{"question":"Quel film met en scène Dark Vador ?","options":["Star Wars","Matrix","Alien"],"correct":0,"explanation":"Réponse correcte : Star Wars."},{"question":"Quel instrument possède généralement 88 touches ?","options":["Piano","Guitare","Violon"],"correct":0,"explanation":"Réponse correcte : Piano."},{"question":"Quel studio a créé Mario ?","options":["Sega","Nintendo","Atari"],"correct":1,"explanation":"Réponse correcte : Nintendo."},{"question":"Quel océan borde la côte ouest de la France ?","options":["Atlantique","Indien","Pacifique"],"correct":0,"explanation":"Réponse correcte : Atlantique."},{"question":"Quel est le pluriel de « cheval » ?","options":["Chevals","Chevaux","Chevals et chevaux"],"correct":1,"explanation":"Réponse correcte : Chevaux."},{"question":"Qui a composé Les Quatre Saisons ?","options":["Mozart","Vivaldi","Beethoven"],"correct":1,"explanation":"Réponse correcte : Vivaldi."},{"question":"Dans quel film apparaît le personnage Shrek ?","options":["Shrek","Toy Story","Cars"],"correct":0,"explanation":"Réponse correcte : Shrek."},{"question":"Quelle langue parle-t-on principalement au Brésil ?","options":["Espagnol","Portugais","Français"],"correct":1,"explanation":"Réponse correcte : Portugais."},{"question":"Quel héros est associé à Gotham City ?","options":["Superman","Batman","Spider-Man"],"correct":1,"explanation":"Réponse correcte : Batman."},{"question":"Combien de joueurs dans une équipe de football sur le terrain ?","options":["10","11","12"],"correct":1,"explanation":"Réponse correcte : 11."},{"question":"Quel écrivain a créé Arsène Lupin ?","options":["Maurice Leblanc","Jules Verne","Albert Camus"],"correct":0,"explanation":"Réponse correcte : Maurice Leblanc."},{"question":"Quel jeu consiste à aligner quatre pions ?","options":["Puissance 4","Domino","Échecs"],"correct":0,"explanation":"Réponse correcte : Puissance 4."},{"question":"Quelle est la monnaie du Japon ?","options":["Won","Yuan","Yen"],"correct":2,"explanation":"Réponse correcte : Yen."}],"Anglais":[{"question":"What is the opposite of 'hot'?","options":["Cold","Warm","High"],"correct":0,"explanation":"Réponse correcte : Cold."},{"question":"Choose the correct plural of 'child'.","options":["Childs","Children","Childes"],"correct":1,"explanation":"Réponse correcte : Children."},{"question":"How do you say 'ordinateur' in English?","options":["Keyboard","Computer","Screen"],"correct":1,"explanation":"Réponse correcte : Computer."},{"question":"What is the past of 'go'?","options":["Goed","Gone","Went"],"correct":2,"explanation":"Réponse correcte : Went."},{"question":"Choose the correct sentence.","options":["She are happy.","She is happy.","She be happy."],"correct":1,"explanation":"Réponse correcte : She is happy.."},{"question":"What does 'library' mean?","options":["Librairie","Bibliothèque","Laboratoire"],"correct":1,"explanation":"Réponse correcte : Bibliothèque."},{"question":"What is the opposite of 'early'?","options":["Late","Fast","Soon"],"correct":0,"explanation":"Réponse correcte : Late."},{"question":"Complete: I ___ a student.","options":["am","is","are"],"correct":0,"explanation":"Réponse correcte : am."},{"question":"What is the plural of 'mouse'?","options":["Mouses","Mice","Mices"],"correct":1,"explanation":"Réponse correcte : Mice."},{"question":"What does 'to improve' mean?","options":["Améliorer","Oublier","Imprimer"],"correct":0,"explanation":"Réponse correcte : Améliorer."},{"question":"Choose the correct article: ___ apple.","options":["A","An","The a"],"correct":1,"explanation":"Réponse correcte : An."},{"question":"What is 'yesterday' in French?","options":["Demain","Aujourd'hui","Hier"],"correct":2,"explanation":"Réponse correcte : Hier."},{"question":"Complete: They ___ playing.","options":["is","am","are"],"correct":2,"explanation":"Réponse correcte : are."},{"question":"What does 'careful' mean?","options":["Prudent","Rapide","Fatigué"],"correct":0,"explanation":"Réponse correcte : Prudent."},{"question":"What is the past of 'write'?","options":["Writed","Wrote","Writtened"],"correct":1,"explanation":"Réponse correcte : Wrote."},{"question":"Which word is a verb?","options":["Beautiful","Quickly","Run"],"correct":2,"explanation":"Réponse correcte : Run."},{"question":"What does 'password' mean?","options":["Nom d'utilisateur","Mot de passe","Adresse"],"correct":1,"explanation":"Réponse correcte : Mot de passe."},{"question":"Complete: There ___ two books.","options":["is","are","be"],"correct":1,"explanation":"Réponse correcte : are."},{"question":"What is the opposite of 'cheap'?","options":["Expensive","Easy","Small"],"correct":0,"explanation":"Réponse correcte : Expensive."},{"question":"How do you say 'réussir un examen'?","options":["Pass an exam","Win an exam","Make an exam"],"correct":0,"explanation":"Réponse correcte : Pass an exam."}],"_bosses":{"Algorithmes":{"question":"Quel est l'ordre de grandeur du tri fusion dans le pire cas ?","options":["O(n log n)","O(n²)","O(1)"],"correct":0},"Métiers de l'informatique":{"question":"Quel rôle porte la responsabilité de la vision et de la priorisation du produit en Scrum ?","options":["Product Owner","Scrum Master","Développeur"],"correct":0},"Logique":{"question":"Si une proposition P est vraie et P implique Q, que peut-on conclure ?","options":["Q est vraie","Q est fausse","Aucune conclusion"],"correct":0},"Culture générale":{"question":"Quel auteur français a écrit « Vingt mille lieues sous les mers » ?","options":["Jules Verne","Victor Hugo","Molière"],"correct":0},"Anglais":{"question":"Choose the correct form: If I ___ more time, I would learn Python.","options":["have","had","will have"],"correct":1}}}</script>
+  <script>
+  (() => {
+    'use strict';
+    const DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+    const CATEGORIES = Object.keys(DATA).filter(k => !k.startsWith('_'));
+    const BOSS_FINAL = {
+      question: 'Combien de catégories faut-il terminer dans ce jeu ?',
+      options: ['3', '5', '7'], correct: 1,
+      explanation: 'Cinq disciplines composent Clavier d’Or.'
+    };
+    const STEPS = [];
+    CATEGORIES.forEach((cat, chapter) => {
+      DATA[cat].forEach((q, idx) => STEPS.push({cat, chapter, q, type:'q', number:idx+1, points:10}));
+      STEPS.push({cat, chapter, q:DATA._bosses[cat], type:'boss', number:21, points:50});
+    });
+    STEPS.push({cat:'Épreuve finale', chapter:5, q:BOSS_FINAL, type:'final', number:1, points:100});
+    const MAX_SCORE = STEPS.reduce((sum,s)=>sum+s.points,0);
+    const $ = sel => document.querySelector(sel);
+    const saveKey = 'clavierdor.editorial.v4.active';
+    const scoresKey = 'clavierdor.editorial.v4.scores';
+    const esc = val => String(val ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    let game = read(saveKey, null);
+    let page = 'home';
+    let review = null;
+    let sampleCat = 0;
+    let sampleAnswer = null;
+    let observer;
+    function read(key, fallback) {try {const obj=JSON.parse(localStorage.getItem(key));return obj ?? fallback;}catch{return fallback;}}
+    function store(key, value) {try {localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
+    function setPage(next) {page=next;review=null;paint();}
+    function scrollTop() { window.scrollTo({top:0,behavior:'instant'}); }
+    function updateClock() {try {$('#paris-time').textContent='Paris · '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());}catch{}}
+    updateClock();setInterval(updateClock,30000);
+    function sectionsInit() {
+      if(observer)observer.disconnect();
+      if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('visible'));return;}
+      observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+      document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+    }
+    function button(label, action, attrs='') {return `<button class="action" data-action="${action}" ${attrs}>${label} <span aria-hidden="true">↗</span></button>`;}
+    function home() {
+      const resume = game && !game.done ? `<button class="resume" data-action="resume">↳ Reprendre la partie de ${esc(game.name)} · ${game.idx}/${STEPS.length}</button>` : '';
+      return `<div class="frame"><section class="hero fade-in"><div>
+        <p class="micro kicker">Projet nº 001 — Jeu de connaissances</p>
+        <h1 class="hero-title">CLAVIER<br><span class="second">D<span class="serif">’Or</span><span aria-hidden="true">.</span></span></h1>
+        <p class="intro">Il y a ceux qui savent.<br>Et ceux qui ont envie de savoir.</p>
+        <button class="hero-cta" data-action="new">Commencer la partie <b aria-hidden="true">↗</b></button>${resume}
+        </div><aside class="hero-side"><p class="issue">ÉDITION 01 / 2026<br>CONÇU AU CESI<br>OUVERT AUX CURIEUX</p><div class="hero-object" aria-hidden="true"></div><p class="micro side-note">Aucune chance au hasard.<br>Juste des choix, et ce qu’on en fait.</p></aside></section></div>
+        <div class="ticker" aria-hidden="true"><div class="ticker-inner"><div class="ticker-track">${tickerText()}</div><div class="ticker-track">${tickerText()}</div></div></div>
+        <div class="frame"><section class="manifesto reveal" id="manifeste"><div class="section-label"><em>01.</em> Pourquoi jouer</div><div><blockquote>On n’a pas besoin de tout connaître. <em>Mais on peut essayer.</em></blockquote><p>Un clavier, cinq terrains de jeu, une centaine de questions. On se trompe parfois. On apprend souvent. Et on repart avec quelques idées de plus.</p></div></section>
+        <section class="reveal" id="disciplines"><div class="chapter-title"><div><div class="section-label"><em>02.</em> La matière</div><h2>CINQ <i>angles.</i><br>UNE TÊTE.</h2></div><p>De la logique à l’anglais. Pas besoin d’être expert pour avoir envie de tenter.</p></div>
+        <div class="departments"><div class="departments-list">${CATEGORIES.map((cat,i)=>`<button class="department ${i===sampleCat?'selected':''}" data-cat="${i}" aria-pressed="${i===sampleCat}"><span class="num">0${i+1}</span><span class="name">${esc(cat)}</span><span class="arrow" aria-hidden="true">↗</span></button>`).join('')}</div><div class="preview-area" id="category-preview" aria-live="polite">${categoryPreview()}</div></div></section>
+        <section class="interactive reveal" id="test"><div><div class="section-label"><em>03.</em> Le test rapide</div><h2>UN <i>avant-</i><br>GOÛT.</h2><p>Une question. Trois options. Pas de compte à créer, pas de chronomètre. Voyons voir.</p><div class="notes"><span class="keycap">A</span><span class="keycap">B</span><span class="keycap">C</span><span>ou cliquez avec la souris</span></div></div><div class="try-panel" id="sample-area">${samplePanel()}</div></section>
+        <section class="final-push reveal"><span class="tag section-label"><em>04.</em> À vous de jouer</span><h2>ALORS,<br><em>on essaie ?</em></h2><button class="hero-cta" data-action="new">Entrer dans le jeu <b aria-hidden="true">↗</b></button></section></div>`;
+    }
+    function tickerText() {return ['ALGORITHMES','MÉTIERS DE L’INFORMATIQUE','LOGIQUE','CULTURE GÉNÉRALE','ANGLAIS'].map(x=>`<span>${x}</span><i>✳</i>`).join('');}
+    function categoryPreview() {
+      const cat=CATEGORIES[sampleCat], q=DATA[cat][0];
+      return `<div class="micro">DOSSIER 0${sampleCat+1} / 05</div><h3>${esc(q.question)}</h3><div class="sample-response">A. ${esc(q.options[0])}<br>B. ${esc(q.options[1])}<br>C. ${esc(q.options[2])}</div><div class="preview-foot"><span>EXTRAIT / QUESTION 01</span><b aria-hidden="true">↗</b></div>`;
+    }
+    function samplePanel() {
+      const s=DATA[CATEGORIES[sampleCat]][0];
+      const opts=s.options.map((o,i)=>`<button data-mini="${i}" ${sampleAnswer!==null?'disabled':''} class="${sampleAnswer!==null?(i===s.correct?'correct':i===sampleAnswer?'incorrect':''):''}"><span class="key">${'ABC'[i]}</span><span class="response-text">${esc(o)}</span><span class="response-arrow" aria-hidden="true">↗</span></button>`).join('');
+      const yes=sampleAnswer===s.correct;
+      const feedback=sampleAnswer===null?'':`<div class="mini-result ${yes?'ok':'no'}">${yes?'JUSTE.':'PAS CETTE FOIS.'} ${esc(s.explanation||'Réponse : '+s.options[s.correct])}<br><button class="small-link" data-action="reset-sample">Essayer une autre discipline ↗</button></div>`;
+      return `<div class="mini-top"><span class="micro">QUESTION D’ESSAI</span><span class="micro muted">HORS SCORE</span></div><h3>${esc(s.question)}</h3><div class="options">${opts}</div>${feedback||'<div class="mini-result"></div>'}`;
+    }
+    function newGameForm() {
+      return `<div class="frame"><section class="app-view fade-in"><div class="app-head"><div class="stage-num">00 / La première touche</div><button class="back" data-nav="home">← Retour</button></div>
+      <div class="micro">Avant de commencer</div><h1 class="app-title">UN NOM.<br><em>Et c’est parti.</em></h1><p class="app-intro">Pour qu’on sache à qui attribuer les points. Un prénom ou un pseudo, comme vous voulez.</p>
+      <form class="name-form" id="name-form"><input aria-label="Votre prénom ou pseudonyme" autocomplete="nickname" name="name" maxlength="50" placeholder="Votre prénom, votre pseudo…" required autofocus><button type="submit" aria-label="Commencer la partie">↗</button></form><p class="micro muted">Partie enregistrée automatiquement sur cet appareil.</p>
+      ${game&&!game.done?`<button class="small-link" data-action="resume">Ou reprendre la partie de ${esc(game.name)} ↗</button>`:''}</section></div>`;
+    }
+    function buildOptions(s, last) {
+      return s.q.options.map((opt,i)=>{
+        let c='';if(last)c=i===s.q.correct?' correct':i===last.selected?' incorrect':'';
+        return `<button class="${c}" data-answer="${i}" ${last?'disabled':''} aria-label="Choix ${'ABC'[i]} : ${esc(opt)}"><span class="key">${'ABC'[i]}</span><span class="response-text">${esc(opt)}</span><span class="response-arrow" aria-hidden="true">↗</span></button>`;
+      }).join('');
+    }
+    function gameView() {
+      if(!game)return newGameForm();
+      if(game.done && !review)return endScreen();
+      const stepIndex=review?review.step:game.idx;
+      if(stepIndex>=STEPS.length)return endScreen();
+      const s=STEPS[stepIndex];
+      const isBoss=s.type!=='q';
+      const label=s.type==='q'?`QUESTION ${String(s.number).padStart(2,'0')} / 20`:s.type==='final'?'BOSS FINAL':'ÉPREUVE DE CATÉGORIE';
+      const answerView=review?`<div class="quiz-answer-note"><strong>${review.correct?'Exact.':'La réponse était ailleurs.'} ${review.correct?`+${s.points} points.`:''}</strong><p>${esc(s.q.explanation || `Réponse : ${s.q.options[s.q.correct]}.`)}</p></div>`:'';
+      return `<div class="frame"><section class="app-view fade-in"><div class="app-head"><div class="stage-num">${esc(game.name)} / PARTIE EN COURS</div><button class="back" data-action="pause">← Sauvegarder et quitter</button></div>
+      <div class="chapter-bar"><div><div class="micro muted">${isBoss?'ÉPREUVE SPÉCIALE':'DISCIPLINE '+String(s.chapter+1).padStart(2,'0')+' / 05'}</div><div class="category">${esc(s.cat)}</div></div><div class="score">${game.score} <span style="color:var(--muted)">/ ${MAX_SCORE} pts</span></div><div class="score">${Math.min(game.idx,STEPS.length)} / ${STEPS.length}</div></div>
+      <div class="progress" role="progressbar" aria-label="Progression" aria-valuenow="${Math.min(game.idx,STEPS.length)}" aria-valuemin="0" aria-valuemax="${STEPS.length}"><i style="width:${100*game.idx/STEPS.length}%"></i></div>
+      <div class="question-grid"><div class="question-index" aria-hidden="true">${s.type==='q'?String(s.number).padStart(2,'0'):'✳'}</div><div class="quiz-body">
+      ${isBoss?`<div class="boss-marker">${s.type==='final'?'Le dernier mot':'Question du boss'} — ${s.points} points</div>`:`<div class="micro">${label} · ${s.points} POINTS</div>`}
+      <h1>${esc(s.q.question)}</h1><div class="options" role="group" aria-label="Choix de réponse">${buildOptions(s,review)}</div>${answerView}
+      <div class="quiz-foot"><span class="micro muted">${review?'Réponse enregistrée': 'Clavier : touches A, B ou C'}</span>${review?button(game.idx>=STEPS.length?'Voir mon résultat':'Continuer','next'):''}</div>
+      </div></div></section></div>`;
+    }
+    function endScreen() {
+      const name=game?game.name:'vous';
+      return `<div class="frame"><section class="app-view fade-in"><div class="app-head"><div class="stage-num">FIN / VOTRE PARCOURS</div><button class="back" data-nav="home">← Accueil</button></div><div class="micro">La dernière touche</div><h1 class="app-title">BIEN JOUÉ,<br><em>${esc(name)}.</em></h1><p class="app-intro">Cinq disciplines traversées. Pas besoin d’avoir réponse à tout pour aller au bout.</p>
+      <div class="finished-stats"><div><strong>${game?.score??0}</strong><span>Points / ${MAX_SCORE}</span></div><div><strong>${game?.correct??0}</strong><span>Bonnes réponses / ${STEPS.length}</span></div><div><strong>05</strong><span>Disciplines</span></div></div>
+      <div style="display:flex;gap:15px;flex-wrap:wrap">${button('Voir les résultats','ranking')}${button('Recommencer','new')}</div></section></div>`;
+    }
+    function recordResult() {
+      if(!game)return;let list=read(scoresKey,[]);if(!Array.isArray(list))list=[];
+      if(!list.some(row=>row.id===game.id)){list.push({id:game.id,name:game.name,score:game.score,correct:game.correct,date:new Date().toISOString()});store(scoresKey,list);}
+    }
+    function rankView() {
+      let rows=read(scoresKey,[]);if(!Array.isArray(rows))rows=[];rows.sort((a,b)=>b.score-a.score||a.date.localeCompare(b.date));
+      return `<div class="frame"><section class="app-view fade-in"><div class="app-head"><div class="stage-num">LES RÉSULTATS</div><button class="back" data-nav="home">← Accueil</button></div><div class="micro">Les parties terminées sur cet appareil</div><h1 class="app-title">LE TABLEAU<br><em>des scores.</em></h1><p class="app-intro">Ce classement est conservé dans ce navigateur. Il n’est pas partagé entre tous les joueurs en ligne.</p>
+      ${rows.length?`<table class="ranking"><thead><tr><th>Rang</th><th>Joueur</th><th>Points</th><th>Joué le</th></tr></thead><tbody>${rows.slice(0,30).map((r,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${esc(r.name)}</td><td>${r.score}</td><td>${new Date(r.date).toLocaleDateString('fr-FR')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">PAS ENCORE DE PARTIE TERMINÉE. À VOUS D’OUVRIR LA MARCHE.</div>'}
+      <div style="margin-top:30px">${button('Lancer une partie','new')}</div></section></div>`;
+    }
+    function paint() {
+      const html=page==='home'?home():page==='new'?newGameForm():page==='play'?gameView():rankView();
+      $('#content').innerHTML=html;
+      document.querySelectorAll('[data-nav]').forEach(btn=>btn.setAttribute('aria-current',btn.dataset.nav===page?'page':'false'));
+      sectionsInit();scrollTop();notifyFrameSize();
+      if(page==='new')setTimeout(()=>$('#name-form input')?.focus({preventScroll:true}),70);
+    }
+    function begin(name) {
+      const clean=name.trim().replace(/\s+/g,' ');
+      if(!clean||clean.length>50)return;
+      game={id:(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),name:clean,idx:0,correct:0,score:0,done:false,answers:[],started:new Date().toISOString()};
+      store(saveKey,game);page='play';review=null;paint();
+    }
+    function choose(index) {
+      if(page!=='play'||!game||review||game.done)return;
+      const s=STEPS[game.idx];if(!s||index<0||index>=s.q.options.length)return;
+      const correct=index===s.q.correct;
+      const step=game.idx;
+      game.answers.push({step,choice:index,correct});
+      game.idx++;if(correct){game.score+=s.points;game.correct++;}
+      if(game.idx===STEPS.length){game.done=true;recordResult();}
+      store(saveKey,game);review={step,selected:index,correct};paint();
+    }
+    function chooseMini(index) {
+      if(page!=='home'||sampleAnswer!==null)return;
+      sampleAnswer=index;
+      $('#sample-area').innerHTML=samplePanel();notifyFrameSize();
+    }
+    function notifyFrameSize() {
+      requestAnimationFrame(()=>{
+        const height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+        if(window.parent!==window)window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setFrameHeight',height},'*');
+      });
+    }
+    document.addEventListener('click',e=>{
+      const nav=e.target.closest('[data-nav]');if(nav){setPage(nav.dataset.nav==='play'?(game&&!game.done?'play':'new'):nav.dataset.nav);return;}
+      const action=e.target.closest('[data-action]');if(action){
+        const a=action.dataset.action;
+        if(a==='new')setPage('new'); else if(a==='resume'&&game&&!game.done)setPage('play');
+        else if(a==='pause')setPage('home');else if(a==='next'){review=null;setPage('play');}
+        else if(a==='ranking')setPage('ranking');else if(a==='reset-sample'){sampleCat=(sampleCat+1)%CATEGORIES.length;sampleAnswer=null;paint();const target=$('#test');target?.scrollIntoView({block:'center',behavior:'smooth'});}
+        return;
+      }
+      const cat=e.target.closest('[data-cat]');if(cat){sampleCat=Number(cat.dataset.cat);sampleAnswer=null;document.querySelectorAll('[data-cat]').forEach(el=>{el.classList.toggle('selected',el===cat);el.setAttribute('aria-pressed',el===cat?'true':'false')});$('#category-preview').innerHTML=categoryPreview();$('#sample-area').innerHTML=samplePanel();notifyFrameSize();return;}
+      const mini=e.target.closest('[data-mini]');if(mini){chooseMini(Number(mini.dataset.mini));return;}
+      const answer=e.target.closest('[data-answer]');if(answer){choose(Number(answer.dataset.answer));}
+    });
+    document.addEventListener('submit',e=>{if(e.target.id==='name-form'){e.preventDefault();begin(new FormData(e.target).get('name')||'');}});
+    document.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input, textarea, select, [contenteditable]'))return;
+      const code=e.key.toUpperCase();const choice={'A':0,'B':1,'C':2,'1':0,'2':1,'3':2}[code];
+      if(choice===undefined)return;
+      if(page==='play'&&!review){e.preventDefault();choose(choice)}
+      else if(page==='home'&&$('#test')&&sampleAnswer===null&&document.activeElement?.closest('#test')){e.preventDefault();chooseMini(choice)}
+    });
+    if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const cursor=$('.custom-cursor');document.addEventListener('pointermove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';cursor.style.opacity='1';cursor.classList.toggle('hovering',!!e.target.closest('button,a,input'));});document.addEventListener('pointerleave',()=>cursor.style.opacity='0');
+    }
+    window.addEventListener('resize',notifyFrameSize);
+    if(document.fonts?.ready)document.fonts.ready.then(notifyFrameSize);
+    // Expose an extremely narrow status hook for automated smoke tests; no game modification.
+    window.__clavierStatus=()=>({page,progress:game?.idx||0,points:game?.score||0,total:STEPS.length,maxScore:MAX_SCORE,answered:game?.answers.length||0});
+    paint();
+  })();
+  </script>
+</body>
+</html>
